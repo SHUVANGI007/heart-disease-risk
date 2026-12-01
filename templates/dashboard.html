@@ -250,6 +250,11 @@
 
 
 <script>
+    window.addEventListener("pageshow", function () {
+        document.getElementById("loadingOverlay").classList.remove("show");
+        document.getElementById("analyzeButton").disabled = false;
+    });
+
     function showPredictionLoader(form) {
 
         if (!form.reportValidity()) {
