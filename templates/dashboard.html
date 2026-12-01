@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartCare | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/medical-background.css') }}">
+</head>
+
+<body>
+{% include "medical_background.html" %}
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♥</div>
+            <div>
+                <h2>HeartCare</h2>
+                <span>HEALTH ANALYTICS</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="menu-item active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="{{ url_for('analytics') }}" class="menu-item">
+            <span>◫</span> Analytics
+        </a>
+
+        <a href="#prediction" class="menu-item">
+            <span>♡</span> Risk Prediction
+        </a>
+
+        <a href="#about" class="menu-item">
+            <span>ⓘ</span> About Project
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <span>↪</span> Logout
+            </a>
+            <p>HeartCare © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">
+                    Welcome back, {{ username }}! Monitor your heart health.
+                </p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">
+                    {{ username[0]|upper }}
+                </div>
+                <span>{{ username }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon pink">♥</div>
+                <p>Project</p>
+                <h3>HeartCare</h3>
+                <span>Heart Disease Classification</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌁</div>
+                <p>ML Algorithm</p>
+                <h3>Logistic Regression</h3>
+                <span>Supervised Machine Learning</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Prediction Type</p>
+                <h3>Binary Classification</h3>
+                <span>Two possible output classes</span>
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION FORM -->
+        <section class="prediction-section" id="prediction">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">AI-POWERED ANALYSIS</p>
+                    <h2>Heart Disease Risk Assessment</h2>
+                    <p>
+                        Enter the patient health parameters to generate
+                        a machine learning prediction.
+                    </p>
+                </div>
+
+                <div class="form-tag">● Model Ready</div>
+
+            </div>
+
+
+            <form action="{{ url_for('predict') }}"
+                  method="POST"
+                  onsubmit="return showPredictionLoader(this)">
+
+                <div class="form-heading">
+                    <h3>Patient Health Parameters</h3>
+                    <span>{{ feature_columns|length }} parameters required</span>
+                </div>
+
+                <div class="input-grid">
+
+                    {% for feature in feature_columns %}
+
+                    <div class="input-group">
+
+                        <label for="{{ feature }}">
+                            {{ feature.replace('_', ' ').replace('-', ' ')|title }}
+                        </label>
+
+                        {% if feature|lower in categorical_options %}
+                        <select id="{{ feature }}" name="{{ feature }}" required>
+                            <option value="" disabled selected>Select an option</option>
+                            {% for option in categorical_options[feature|lower] %}
+                            <option value="{{ option }}">{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if feature|lower == 'sex' %}
+                        <small class="input-note">The model was trained with Male and Female categories; predictions for Others may be less reliable.</small>
+                        {% endif %}
+                        {% else %}
+                        <input
+                            type="number"
+                            step="any"
+                            id="{{ feature }}"
+                            name="{{ feature }}"
+                            placeholder="Enter {{ feature.replace('_', ' ') }}"
+                            required
+                        >
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <div class="form-footer">
+
+                    <p>Check all entered values before submitting.</p>
+
+                    <button type="submit" id="analyzeButton">
+                        Analyze Heart Health <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ABOUT PROJECT -->
+        <section class="about-section" id="about">
+
+            <div>
+                <p class="eyebrow">ABOUT THE SYSTEM</p>
+
+                <h2>Intelligent Heart Health Analysis</h2>
+
+                <p>
+                    HeartCare is a machine-learning-based academic project
+                    designed to classify heart disease risk using patient
+                    health parameters and a trained Logistic Regression model.
+                </p>
+            </div>
+
+            <div class="about-icon">♥</div>
+
+        </section>
+
+
+        <footer>
+            <p>HeartCare | Heart Disease Risk Classification System</p>
+            <p>For educational purposes only. Not a medical diagnosis.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ANIMATED LOADING SCREEN -->
+<div class="loading-overlay" id="loadingOverlay">
+
+    <div class="loader-content">
+
+        <div class="heartbeat-loader">
+            <span>♥</span>
+        </div>
+
+        <h2>Analyzing Heart Health</h2>
+
+        <p>
+            Our machine learning model is processing
+            the submitted health parameters.
+        </p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <span class="loading-caption">Please wait...</span>
+
+    </div>
+
+</div>
+
+
+<script>
+    function showPredictionLoader(form) {
+
+        if (!form.reportValidity()) {
+            return false;
+        }
+
+        const overlay = document.getElementById("loadingOverlay");
+        const button = document.getElementById("analyzeButton");
+
+        overlay.classList.add("show");
+        button.disabled = true;
+
+        return true;
+    }
+</script>
+
+</body>
+</html>

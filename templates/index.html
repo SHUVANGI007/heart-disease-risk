@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartCare AI | Heart Health Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/medical-background.css') }}">
+</head>
+
+<body>
+        {% include "medical_background.html" %}
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">♥</span>
+            HeartCare<span class="logo-ai">AI</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+        </nav>
+
+        <a href="/login" class="nav-button">Get Started ↗</a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    MACHINE LEARNING POWERED HEALTHCARE
+                </div>
+
+                <h1>
+                    Understand Your
+                    <span>Heart Health.</span>
+                    Make Informed Choices.
+                </h1>
+
+                <p class="hero-description">
+                    Explore an intelligent heart disease risk prediction
+                    system that uses clinical attributes and machine
+                    learning to provide an educational risk assessment.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/login" class="primary-button">
+                        Check Your Risk <span>→</span>
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Explore Platform
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span>
+                    Educational prediction tool · Not a medical diagnosis
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="visual-glow"></div>
+
+                <div class="heart-card">
+
+                    <div class="card-top">
+                        <div>
+                            <span class="card-label">HEART HEALTH</span>
+                            <h3>Care starts with awareness.</h3>
+                        </div>
+
+                        <span class="heart-symbol">♥</span>
+                    </div>
+
+                    <div class="heart-illustration">
+                        <div class="heart-circle">
+                            <span>♥</span>
+                        </div>
+                    </div>
+
+                    <div class="pulse-section">
+                        <div class="pulse-heading">
+                            <span>HEALTH MONITORING</span>
+                            <span class="live-indicator">● CONCEPT</span>
+                        </div>
+
+                        <svg viewBox="0 0 340 65"
+                             class="pulse-chart"
+                             preserveAspectRatio="none">
+
+                            <path d="M0 34 L55 34 L75 34 L91 12
+                            L106 54 L123 25 L137 34 L185 34
+                            L201 34 L216 10 L232 53 L249 25
+                            L263 34 L340 34"
+                            fill="none"
+                            stroke="#20A99B"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Clinical data</span>
+                        <span>ML-powered insights</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-badge badge-one">
+                    <span>✦</span> Intelligent Analysis
+                </div>
+
+                <div class="floating-badge badge-two">
+                    <span>♥</span> Heart Health Matters
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUST STRIP -->
+        <section class="trust-strip">
+            <div>
+                <strong>13</strong>
+                <span>Clinical Attributes</span>
+            </div>
+
+            <div>
+                <strong>ML</strong>
+                <span>Prediction Technology</span>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Accessible Platform</span>
+            </div>
+
+            <div>
+                <strong>01</strong>
+                <span>Goal: Better Awareness</span>
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="section-heading">
+                <span class="section-tag">ABOUT THE PROJECT</span>
+
+                <h2>
+                    Technology with a
+                    <span>purpose.</span>
+                </h2>
+
+                <p>
+                    HeartCare AI demonstrates how machine learning
+                    can analyse clinical information and identify
+                    patterns associated with heart disease.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <div class="feature-icon">⌘</div>
+                    <h3>Clinical Attributes</h3>
+                    <p>
+                        Uses patient information such as age,
+                        cholesterol, blood pressure and other
+                        clinical measurements.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="feature-icon">✧</div>
+                    <h3>Machine Learning</h3>
+                    <p>
+                        Applies a trained classification model
+                        to identify patterns in clinical data.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="feature-icon">♡</div>
+                    <h3>Risk Awareness</h3>
+                    <p>
+                        Presents an educational prediction to
+                        encourage informed health awareness.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="features-content">
+
+                <span class="section-tag">HOW IT WORKS</span>
+
+                <h2>
+                    Three steps towards
+                    <span>awareness.</span>
+                </h2>
+
+                <div class="steps">
+
+                    <div class="step">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Enter Clinical Information</h3>
+                            <p>
+                                Provide the required patient
+                                attributes through the form.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Machine Learning Analysis</h3>
+                            <p>
+                                The trained model processes the
+                                submitted information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>View Your Prediction</h3>
+                            <p>
+                                Explore the model's classification
+                                result and its limitations.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="/login" class="primary-button">
+                    Get Started <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="features-decoration">
+                <div class="decoration-circle">
+                    <span>♥</span>
+                    <p>YOUR HEART<br>MATTERS</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">♥</span>
+            HeartCare<span class="logo-ai">AI</span>
+        </a>
+
+        <p>
+            A machine learning academic project for heart
+            disease risk classification.
+        </p>
+
+        <div class="footer-disclaimer">
+            Disclaimer: This platform is an educational prototype.
+            It is not a substitute for professional medical advice,
+            diagnosis or treatment.
+        </div>
+
+        <div class="copyright">
+            © 2026 HeartCare AI. Academic Project.
+        </div>
+
+    </footer>
+
+</body>
+</html>

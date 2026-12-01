@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartCare | Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-background.css') }}">
+</head>
+<body>
+{% include "medical_background.html" %}
+
+<div class="layout analytics-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♥</div>
+            <div>
+                <h2>Heart Disease</h2>
+                <span>RISK CLASSIFIER</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="menu-item">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="{{ url_for('analytics') }}" class="menu-item active">
+            <span>◫</span> Analytics
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#about" class="menu-item">
+            <span>ⓘ</span> About
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <span>↪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content analytics-main">
+        <header class="analytics-header">
+            <div>
+                <p class="eyebrow">MODEL OVERVIEW</p>
+                <h1>Analytics Dashboard</h1>
+                <p class="subtitle">Explore prediction statistics and recent heart health analyses.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">{{ username[0]|upper }}</div>
+                <span>{{ username }}</span>
+            </div>
+        </header>
+
+        <section class="analytics-stat-grid" aria-label="Prediction summary">
+            <article class="analytics-stat-card">
+                <div>
+                    <span>Total Predictions</span>
+                    <strong>{{ total_predictions }}</strong>
+                    <small>Predictions made by this user</small>
+                </div>
+                <span class="analytics-stat-icon icon-blue">▣</span>
+            </article>
+
+            <article class="analytics-stat-card">
+                <div>
+                    <span>High-Risk Predictions</span>
+                    <strong>{{ high_risk }}</strong>
+                    <small>Risk classification count</small>
+                </div>
+                <span class="analytics-stat-icon icon-pink">♥</span>
+            </article>
+
+            <article class="analytics-stat-card">
+                <div>
+                    <span>Low-Risk Predictions</span>
+                    <strong>{{ low_risk }}</strong>
+                    <small>Low-risk classification count</small>
+                </div>
+                <span class="analytics-stat-icon icon-green">✓</span>
+            </article>
+
+            <article class="analytics-stat-card">
+                <div>
+                    <span>ML Algorithm</span>
+                    <strong class="algorithm-name">Logistic</strong>
+                    <small>Supervised classification model</small>
+                </div>
+                <span class="analytics-stat-icon icon-violet">⌁</span>
+            </article>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="analytics-panel distribution-panel">
+                <header>
+                    <div>
+                        <p class="eyebrow">CLASSIFICATION SUMMARY</p>
+                        <h2>Prediction Risk Distribution</h2>
+                    </div>
+                </header>
+
+                <div class="distribution-content">
+                    <div class="donut-wrap">
+                        <div class="analytics-donut"
+                             style="--high: {{ high_percent }}; --low: {{ low_percent }}"
+                             role="img"
+                             aria-label="{{ high_risk }} high risk and {{ low_risk }} low risk predictions">
+                            <div class="donut-center">
+                                <strong>{{ total_predictions }}</strong>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-legend">
+                        <div><span class="legend-dot low"></span><span>Low Risk</span><strong>{{ low_percent }}%</strong></div>
+                        <div><span class="legend-dot high"></span><span>High Risk</span><strong>{{ high_percent }}%</strong></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="analytics-panel history-panel">
+                <header>
+                    <div>
+                        <p class="eyebrow">RECENT ACTIVITY</p>
+                        <h2>Prediction History</h2>
+                    </div>
+                </header>
+
+                {% if history %}
+                <div class="history-list">
+                    {% for item in history %}
+                    <div class="history-item">
+                        <span class="history-icon {% if 'High Risk' in item.prediction %}high{% else %}low{% endif %}">♥</span>
+                        <div>
+                            <strong>{{ item.username }}</strong>
+                            <small>{{ item.timestamp }} · {{ item.actual_result }}</small>
+                        </div>
+                        <span class="history-status {% if 'High Risk' in item.prediction %}high{% else %}low{% endif %}">
+                            {% if 'High Risk' in item.prediction %}High Risk{% else %}Low Risk{% endif %}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-history">
+                    <span>◉</span>
+                    <h3>No predictions yet</h3>
+                    <p>Run a heart health analysis to populate this dashboard.</p>
+                    <a href="{{ url_for('dashboard') }}#prediction">Create Prediction</a>
+                </div>
+                {% endif %}
+            </article>
+        </section>
+
+        <aside class="analytics-note">
+            <span>ⓘ</span>
+            <p>This dashboard summarizes educational model predictions. It is not a clinical diagnosis or medical advice.</p>
+        </aside>
+    </main>
+</div>
+</body>
+</html>

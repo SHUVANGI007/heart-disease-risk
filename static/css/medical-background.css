@@ -1,0 +1,236 @@
+body {
+    isolation: isolate;
+}
+
+.medical-background {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    background:
+        radial-gradient(ellipse at 84% 38%, rgba(0, 166, 166, 0.1), transparent 48%),
+        radial-gradient(ellipse at 12% 84%, rgba(11, 94, 215, 0.07), transparent 42%);
+}
+
+.medical-background__tint {
+    position: absolute;
+    inset: 0;
+    opacity: 0.2;
+    background-image:
+        linear-gradient(rgba(32, 127, 165, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 127, 165, 0.035) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse at 78% 48%, #000 0, transparent 70%);
+}
+
+.medical-background__heart {
+    position: absolute;
+    top: 5%;
+    right: -5%;
+    width: min(68vw, 930px);
+    height: min(82vh, 720px);
+    display: grid;
+    place-items: center;
+    opacity: 0.15;
+    transform-origin: 60% 48%;
+    animation: medical-heartbeat 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(255, 59, 92, 0.23));
+    mask-image: radial-gradient(ellipse at center, #000 8%, rgba(0, 0, 0, 0.75) 45%, transparent 77%);
+}
+
+.medical-background__heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: screen;
+}
+
+.medical-background__flow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    opacity: 0.48;
+}
+
+.medical-background__vessel {
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.16;
+}
+
+.medical-background__vessel--red {
+    stroke: #ff3b5c;
+}
+
+.medical-background__vessel--blue {
+    stroke: #00a6d6;
+}
+
+.medical-background__blood-cell {
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+.medical-background__blood-cell--red {
+    fill: #ff526d;
+    color: #ff526d;
+}
+
+.medical-background__blood-cell--blue {
+    fill: #00c9f0;
+    color: #00c9f0;
+}
+
+.medical-background__ecg {
+    position: absolute;
+    left: 0;
+    bottom: 11%;
+    width: 200%;
+    height: clamp(52px, 11vh, 112px);
+    overflow: visible;
+    opacity: 0.21;
+    animation: medical-ecg-travel 24s linear infinite;
+}
+
+.medical-background__ecg path {
+    fill: none;
+    stroke: #00d4ff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.65));
+}
+
+.medical-background__particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: medical-particle-drift 9s ease-in-out infinite alternate;
+}
+
+.medical-background__particle--one {
+    top: 19%;
+    left: 12%;
+    background: #00d4ff;
+    box-shadow: 0 0 9px rgba(0, 212, 255, 0.8);
+}
+
+.medical-background__particle--two {
+    top: 34%;
+    right: 12%;
+    background: #ff3b5c;
+    box-shadow: 0 0 9px rgba(255, 59, 92, 0.72);
+    animation-delay: -2s;
+}
+
+.medical-background__particle--three {
+    top: 70%;
+    left: 23%;
+    background: #00a6a6;
+    box-shadow: 0 0 8px rgba(0, 166, 166, 0.7);
+    animation-delay: -4s;
+}
+
+.medical-background__particle--four {
+    top: 58%;
+    right: 27%;
+    background: #00d4ff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.75);
+    animation-delay: -1s;
+}
+
+.medical-background__particle--five {
+    top: 83%;
+    right: 9%;
+    background: #ff3b5c;
+    box-shadow: 0 0 8px rgba(255, 59, 92, 0.72);
+    animation-delay: -5s;
+}
+
+.medical-background__particle--six {
+    top: 12%;
+    right: 40%;
+    background: #00a6a6;
+    box-shadow: 0 0 8px rgba(0, 166, 166, 0.7);
+    animation-delay: -3s;
+}
+
+.medical-background-paused .medical-background__heart,
+.medical-background-paused .medical-background__particle,
+.medical-background-paused .medical-background__ecg {
+    animation-play-state: paused;
+}
+
+.login-wrapper,
+.layout,
+.result-container,
+.navbar,
+.footer,
+main {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes medical-heartbeat {
+    0%, 100% { transform: scale(1); }
+    16% { transform: scale(1.014); }
+    27% { transform: scale(0.998); }
+    39% { transform: scale(1.008); }
+    52% { transform: scale(1); }
+}
+
+@keyframes medical-ecg-travel {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes medical-particle-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(10px, -14px, 0); }
+}
+
+@media (max-width: 700px) {
+    .medical-background__heart {
+        top: 8%;
+        right: -35%;
+        width: 105vw;
+        height: 66vh;
+        opacity: 0.1;
+    }
+
+    .medical-background__flow {
+        opacity: 0.3;
+    }
+
+    .medical-background__vessel {
+        stroke-width: 2;
+    }
+
+    .medical-background__particle:nth-of-type(even) {
+        display: none;
+    }
+
+    .medical-background__ecg {
+        bottom: 7%;
+        height: 58px;
+        opacity: 0.15;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .medical-background__heart,
+    .medical-background__particle,
+    .medical-background__ecg {
+        animation: none;
+    }
+
+    .medical-background__flow animateMotion {
+        display: none;
+    }
+}

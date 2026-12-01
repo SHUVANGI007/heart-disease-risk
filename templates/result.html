@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartCare | Prediction Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/medical-background.css') }}">
+</head>
+
+<body>
+{% include "medical_background.html" %}
+
+<div class="background-effects">
+    <div class="floating-circle circle-one"></div>
+    <div class="floating-circle circle-two"></div>
+    <div class="floating-circle circle-three"></div>
+</div>
+
+
+<!-- NAVIGATION -->
+<nav class="topbar">
+
+    <a href="{{ url_for('dashboard') }}" class="brand">
+        <span class="brand-icon">♥</span>
+        <span>HeartCare</span>
+    </a>
+
+    <span class="nav-label">AI HEALTH ANALYSIS</span>
+
+    <a href="{{ url_for('logout') }}" class="logout-link">
+        Logout ↗
+    </a>
+
+</nav>
+
+
+<!-- MAIN RESULT AREA -->
+<main class="result-container">
+
+    <div class="result-intro">
+
+        <div class="completed-icon">✓</div>
+
+        <p class="eyebrow">ANALYSIS SUCCESSFULLY COMPLETED</p>
+
+        <h1>Your Heart Health <span>Report</span></h1>
+
+        <p class="intro-text">
+            Your submitted health parameters have been evaluated
+            by our machine learning model.
+        </p>
+
+    </div>
+
+
+    <!-- RESULT CARD -->
+    <section class="result-card">
+
+        <div class="card-heading">
+
+            <div>
+                <span class="section-label">PREDICTION OVERVIEW</span>
+                <h2>Analysis Summary</h2>
+            </div>
+
+            <span class="report-badge"><i></i> Completed</span>
+
+        </div>
+
+
+        <!-- PREDICTION -->
+        <div class="result-display
+            {% if 'High Risk' in prediction %}
+                high-risk
+            {% else %}
+                low-risk
+            {% endif %}">
+
+            <div class="animated-heart" aria-hidden="true">
+                <span>!</span>
+            </div>
+
+            <div class="result-message">
+
+                <span>MODEL PREDICTION</span>
+
+                <h2>{{ prediction }}</h2>
+
+                <p>The model identified a pattern in the supplied health parameters associated with a higher predicted likelihood of heart disease.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFIDENCE -->
+        <div class="confidence-section">
+
+            <div class="confidence-heading">
+
+                <div>
+                    <span class="section-label">MODEL PERFORMANCE OUTPUT</span>
+                    <h3>Prediction Confidence</h3>
+                    <p>Confidence in the predicted class</p>
+                </div>
+
+                {% if probability is not none %}
+                    <span class="availability"><i></i> Available</span>
+                {% else %}
+                    <span class="availability unavailable">N/A</span>
+                {% endif %}
+
+            </div>
+
+            <div class="confidence-panel">
+                <div class="confidence-gauge"
+                     {% if probability is not none %}style="--confidence: {{ probability }}%;"{% endif %}
+                     role="img"
+                     aria-label="Prediction confidence: {{ probability if probability is not none else 'not available' }}">
+                    <div class="gauge-center">
+                        {% if probability is not none %}
+                            <strong>{{ probability }}<small>%</small></strong>
+                        {% else %}
+                            <strong>N/A</strong>
+                        {% endif %}
+                        <span>CONFIDENCE</span>
+                    </div>
+                </div>
+
+                <div class="confidence-summary">
+                    <span class="section-label">PREDICTED CLASS</span>
+                    <strong>{{ 'High Risk Class' if 'High Risk' in prediction else 'Low Risk Class' }}</strong>
+                    <p>This percentage represents the model's confidence in its predicted class based on the supplied input values.</p>
+                    <div class="confidence-track" role="img" aria-label="Confidence bar">
+                        {% if probability is not none %}
+                        <div class="confidence-fill" style="width: {{ probability }}%;"></div>
+                        {% endif %}
+                    </div>
+                    <div class="track-labels"><span>0%</span><span>100%</span></div>
+                </div>
+            </div>
+
+            <p class="confidence-disclaimer">
+                <span aria-hidden="true">ⓘ</span>
+                This is the model's confidence in its predicted class. It is not a medically validated probability of disease or a measure of clinical accuracy.
+            </p>
+
+        </div>
+
+
+        <!-- DETAILS -->
+        <div class="details-section">
+
+            <span class="section-label">ANALYSIS INFORMATION</span>
+            <h3>Prediction Details</h3>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <span class="detail-icon">♥</span>
+                    <div><span>Analysis Type</span><strong>Heart Disease Prediction</strong></div>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-icon">⌁</span>
+                    <div><span>Prediction Model</span><strong>Logistic Regression</strong></div>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-icon">◈</span>
+                    <div><span>Predicted Class</span><strong>{{ actual_result }}</strong></div>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-icon">✓</span>
+                    <div><span>Analysis Status</span><strong class="status-complete">Completed</strong></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="result-actions">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="dashboard-button">
+                <span aria-hidden="true">←</span> New Prediction
+            </a>
+
+            <button class="print-button"
+                    onclick="window.print()">
+                <span aria-hidden="true">▤</span> Print Report
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="medical-note">
+
+        <div class="note-icon">ⓘ</div>
+
+        <div>
+            <h3>Important Medical Disclaimer</h3>
+
+            <p>
+                This is an academic machine learning project.
+                Its output is for educational purposes only and
+                must not be treated as a medical diagnosis.
+                Please consult a qualified healthcare professional
+                for medical advice and assessment.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <span>HeartCare © 2026</span>
+    <span>Heart Disease Risk Classification System</span>
+</footer>
+
+</body>
+</html>

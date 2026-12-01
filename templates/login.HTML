@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartCare | Login</title>
+
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/login.css') }}">
+            <link rel="stylesheet"
+                href="{{ url_for('static', filename='css/medical-background.css') }}">
+</head>
+
+<body>
+            {% include "medical_background.html" %}
+
+    <div class="login-wrapper">
+
+        <!-- LEFT SIDE: IMAGE SECTION -->
+        <div class="login-image-section">
+
+            <div class="brand">
+                <span class="heart-icon">♥</span>
+                <span>HeartCare</span>
+            </div>
+
+            <div class="image-content">
+                <h1>Your Heart,<br>Our Priority.</h1>
+                <p>
+                    An intelligent heart health analysis system designed to
+                    help you understand potential heart disease risks.
+                </p>
+                <img
+                    src="{{ url_for('static', filename='heart-login.png') }}"
+                    alt="Medical heart and ECG illustration"
+                    class="heart-login-image"
+                >
+            </div>
+
+            <div class="image-footer">
+                INTELLIGENT HEALTH ANALYSIS
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+        <div class="login-form-section">
+
+            <div class="login-card">
+
+                <span class="form-eyebrow">WELCOME BACK</span>
+
+                <h2>Sign in to your account</h2>
+
+                <p class="subtitle">
+                    Enter your credentials to continue to your dashboard.
+                </p>
+
+                {% if error %}
+                    <div class="error-message">{{ error }}</div>
+                {% endif %}
+
+                <form action="{{ url_for('login') }}" method="POST">
+
+                    <label for="email">Username</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" class="login-button">
+                        Sign In&nbsp; →
+                    </button>
+
+                </form>
+
+                <div class="login-meta">
+                    <span>HeartCare</span>
+                    <span>Smart Heart Health Analysis</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

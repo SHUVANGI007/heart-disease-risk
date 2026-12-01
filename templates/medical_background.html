@@ -1,0 +1,61 @@
+<div class="medical-background" aria-hidden="true">
+    <div class="medical-background__tint"></div>
+
+    <div class="medical-background__heart">
+        <img src="{{ url_for('static', filename='heart-login.png') }}" alt="">
+    </div>
+
+    <svg class="medical-background__flow" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <defs>
+            <path id="medical-route-red" d="M-80 250 C160 230 190 670 440 670 S720 160 980 230 S1280 710 1520 620"></path>
+            <path id="medical-route-blue" d="M-80 640 C180 730 250 280 500 300 S780 770 1040 650 S1300 210 1520 300"></path>
+        </defs>
+        <path class="medical-background__vessel medical-background__vessel--red" d="M-80 250 C160 230 190 670 440 670 S720 160 980 230 S1280 710 1520 620"></path>
+        <path class="medical-background__vessel medical-background__vessel--blue" d="M-80 640 C180 730 250 280 500 300 S780 770 1040 650 S1300 210 1520 300"></path>
+        <circle class="medical-background__blood-cell medical-background__blood-cell--red" r="4">
+            <animateMotion dur="18s" repeatCount="indefinite"><mpath href="#medical-route-red"></mpath></animateMotion>
+        </circle>
+        <circle class="medical-background__blood-cell medical-background__blood-cell--red" r="2.5">
+            <animateMotion dur="18s" begin="-9s" repeatCount="indefinite"><mpath href="#medical-route-red"></mpath></animateMotion>
+        </circle>
+        <circle class="medical-background__blood-cell medical-background__blood-cell--blue" r="4">
+            <animateMotion dur="22s" repeatCount="indefinite"><mpath href="#medical-route-blue"></mpath></animateMotion>
+        </circle>
+        <circle class="medical-background__blood-cell medical-background__blood-cell--blue" r="2.5">
+            <animateMotion dur="22s" begin="-11s" repeatCount="indefinite"><mpath href="#medical-route-blue"></mpath></animateMotion>
+        </circle>
+    </svg>
+
+    <svg class="medical-background__ecg" viewBox="0 0 2000 100" preserveAspectRatio="none">
+        <g class="medical-background__ecg-track">
+            <path d="M0 50 H120 C145 50 150 47 164 50 H232 L247 50 L260 39 L271 63 L286 15 L301 50 H365 C385 50 392 47 408 50 H478 L493 50 L505 40 L518 61 L532 18 L547 50 H612 C635 50 642 47 658 50 H730 L744 50 L758 38 L772 64 L787 12 L802 50 H865 C888 50 895 47 910 50 H980 L1000 50"></path>
+            <path transform="translate(1000 0)" d="M0 50 H120 C145 50 150 47 164 50 H232 L247 50 L260 39 L271 63 L286 15 L301 50 H365 C385 50 392 47 408 50 H478 L493 50 L505 40 L518 61 L532 18 L547 50 H612 C635 50 642 47 658 50 H730 L744 50 L758 38 L772 64 L787 12 L802 50 H865 C888 50 895 47 910 50 H980 L1000 50"></path>
+        </g>
+    </svg>
+
+    <span class="medical-background__particle medical-background__particle--one"></span>
+    <span class="medical-background__particle medical-background__particle--two"></span>
+    <span class="medical-background__particle medical-background__particle--three"></span>
+    <span class="medical-background__particle medical-background__particle--four"></span>
+    <span class="medical-background__particle medical-background__particle--five"></span>
+    <span class="medical-background__particle medical-background__particle--six"></span>
+</div>
+
+<script>
+    (() => {
+        const background = document.querySelector(".medical-background");
+        const flow = background?.querySelector(".medical-background__flow");
+
+        const syncAnimationState = () => {
+            const paused = document.hidden;
+            document.documentElement.classList.toggle("medical-background-paused", paused);
+
+            if (flow && typeof flow.pauseAnimations === "function") {
+                paused ? flow.pauseAnimations() : flow.unpauseAnimations();
+            }
+        };
+
+        document.addEventListener("visibilitychange", syncAnimationState);
+        syncAnimationState();
+    })();
+</script>
